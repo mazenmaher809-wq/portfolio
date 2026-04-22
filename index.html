@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Phosphor Icons (Futuristic/Clean Icons) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">MAZEN</div>
+      <div class="progress-bar-container">
+        <div class="progress-bar"></div>
+      </div>
+      <div class="loading-text">INITIALIZING SYSTEM...</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor"></div>
+
+  <!-- Command Palette Overlay -->
+  <div id="command-palette-overlay" class="hidden">
+    <div id="command-palette">
+      <input type="text" id="cmd-input" placeholder="Type a command or search..." autocomplete="off" />
+      <ul id="cmd-list">
+        <li data-action="Home"><i class="ph ph-house"></i> Home</li>
+        <li data-action="About"><i class="ph ph-user"></i> About Me</li>
+        <li data-action="Skills"><i class="ph ph-code"></i> Skills</li>
+        <li data-action="Projects"><i class="ph ph-folder-open"></i> Projects</li>
+        <li data-action="Journey"><i class="ph ph-path"></i> Journey</li>
+        <li data-action="Contact"><i class="ph ph-envelope"></i> Contact</li>
+        <li data-action="GitHub"><i class="ph ph-github-logo"></i> GitHub Profile</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Particles Background -->
+  <div id="tsparticles"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-brand">Mazen <span> Maher</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cmd-hint">
+      <kbd>Ctrl</kbd> + <kbd>K</kbd> to search
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="hero-content">
+        <h1 class="hero-greeting">HELLO, I AM Mazen Maher</h1>
+        <h2 class="hero-title"><span id="typed-text"></span></h2>
+        <p class="hero-subtitle">Building innovative digital solutions and shaping the future of technology.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+      </div>
+      <div id="canvas-container"></div> <!-- Three.js Canvas -->
+      <div class="scroll-indicator">
+        <i class="ph ph-caret-down"></i>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="about-content glass-card">
+        <p>"I'm Mazen Mohammed Maher Abdelmoniem Mohammed Awadallah.<br>
+          I'm an 18-year-old passionate programmer at Innovation University,
+          studying at the Faculty of Computer Science and Information Technology.
+          My journey into tech is driven by an unquenchable curiosity and a deep love for problem-solving Whether it's
+          crafting intelligent algorithms, tinkering with IoT hardware,
+          or building seamless web experiences,
+          I thrive on turning complex challenges into elegant solutions.
+          As I continue to learn and grow,
+          I'm dedicated to shaping the digital future through innovative code."</p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="reveal">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>C#</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">90%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>C++</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">95%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>JavaScript</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">95%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>Python</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">85%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>CSS</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">95%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>HTML</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">98%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>Backend Developer</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">90%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>Web Front-end Developer</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">95%</div>
+        </div>
+        <div class="skill-card glass-card">
+          <i class="ph ph-code skill-icon"></i>
+          <span>Problem Solving</span>
+          <div style="font-size:0.8rem; margin-top:5px; color:var(--text-secondary);">98%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="reveal">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card glass-card">
+          <div class="project-img">
+            <i class="ph ph-cpu"></i>
+          </div>
+          <div class="project-info">
+            <h3>Smart Gas Alert System IoT</h3>
+            <p>An IoT-based hardware system designed to detect gas leaks and send real-time alerts.</p>
+            <div class="project-tags">
+              <span class="tag">C++</span><span class="tag">Arduino</span><span class="tag">IoT</span><span
+                class="tag">Sensors</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-primary" target="_blank"><i class="ph ph-arrow-square-out"></i> Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card glass-card">
+          <div class="project-img">
+            <i class="ph ph-car"></i>
+          </div>
+          <div class="project-info">
+            <h3>Autonomous Line Following Car</h3>
+            <p>A hardware robot car capable of following lines and avoiding obstacles autonomously.</p>
+            <div class="project-tags">
+              <span class="tag">C++</span><span class="tag">Robotics</span><span class="tag">Arduino</span><span
+                class="tag">Sensors</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-primary" target="_blank"><i class="ph ph-arrow-square-out"></i> Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card glass-card">
+          <div class="project-img">
+            <i class="ph ph-browser"></i>
+          </div>
+          <div class="project-info">
+            <h3>Personal Portfolio</h3>
+            <p>A modern, futuristic web portfolio with a command palette and 3D animations.</p>
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span
+                class="tag">Express</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-primary" target="_blank"><i class="ph ph-arrow-square-out"></i> Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card glass-card">
+          <div class="project-img">
+            <i class="ph ph-check-square"></i>
+          </div>
+          <div class="project-info">
+            <h3>Task Tracker</h3>
+            <p>A simple and efficient task tracker application to stay organized and manage time.</p>
+            <div class="project-tags">
+              <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-primary" target="_blank"><i class="ph ph-arrow-square-out"></i> Live</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section id="journey" class="reveal">
+      <div class="section-header">
+        <h2>Programming Journey</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="timeline">
+        <!-- populated by js -->
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="reveal">
+      <div class="section-header">
+        <h2>Achievements</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="achievements-grid">
+        <div class="achievement-card glass-card">
+          <i class="ph ph-trophy"></i>
+          <h3>ICPC 2026</h3>
+          <p>Participant in the ICPC 2026 programming competition.</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <i class="ph ph-lightbulb"></i>
+          <h3>Projects Exhibitions</h3>
+          <p>Participated in Innovation University project exhibitions with two distinct projects: "Smart Gas Alert
+            System IoT" and "Autonomous Line-Following and Obstacle-Avoiding Car".</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <i class="ph ph-presentation-chart"></i>
+          <h3>1st Student Conference</h3>
+          <p>Participated in the First Student Conference at Innovation University with the same two projects.</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <i class="ph ph-medal"></i>
+          <h3>ITC Competition</h3>
+          <p>Participant in the 6th edition of the ITC competition.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Stats Section -->
+    <section id="github-states" class="reveal">
+      <div class="section-header">
+        <h2>GitHub Stats</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="github-container glass-card">
+        <div class="stat-box">
+          <span class="stat-number">42+</span>
+          <span class="stat-label">Repositories</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">1.2K</span>
+          <span class="stat-label">Contributions</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">C++, JS</span>
+          <span class="stat-label">Top Languages</span>
+        </div>
+        <a href="#" class="github-link"><i class="ph ph-github-logo"></i> View Profile</a>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <div class="accent-line"></div>
+      </div>
+      <form class="contact-form glass-card">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="Your Name" required />
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Your Email" required />
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn">
+          <span>Send Message</span> <i class="ph ph-paper-plane-right"></i>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="https://github.com/mazenmaher809-wq" target="_blank" class="social-icon" title="GitHub"><i
+          class="ph ph-github-logo"></i></a>
+      <a href="https://www.linkedin.com/in/mazen-maher-8a1211387" target="blank" class="social-icon" title="LinkedIn"><i
+          class="ph ph-linkedin-logo"></i></a>
+      <a href="https://x.com/MazenMaher38445" target="blank" class="social-icon" title="Twitter"><i
+          class="ph ph-twitter-logo"></i></a>
+      <a href="mailto:mazenmaher809#gmail.com" target="blank" class="social-icon" title="Email"><i
+          class="ph ph-envelope-simple"></i></a>
+      <a href="t.me/mazenmaher28" target="blank" class="social-icon" title="Telegram"><i
+          class="ph ph-telegram-logo"></i></a>
+      <a href="https://www.instagram.com/m_azenmaher?igsh=MXV5MDdrNmZnNTQ2Nw==&utm_source=ig_contact_invite"
+        target="_blank" class="social-icon" title="Instagram"><i class="ph ph-instagram-logo"></i></a>
+      <a href="https://www.facebook.com/mazen.maher.505960/directory_links?locale=ar_A" class="social-icon"
+        title="Facebook" target="blank"><i class="ph ph-facebook-logo"></i></a>
+      <a href="https://wa.me/201011094696" target="_blank" class="social-icon" title="WhatsApp"><i
+          class="ph ph-whatsapp-logo"></i></a>
+    </div>
+    <p>&copy; 2026 Mazen Mohammed Maher. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Typed.js -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- tsParticles -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@2/tsparticles.engine.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2/tsparticles.slim.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

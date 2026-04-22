@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mazen Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            --bg-color: #050508;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --accent-blue: #00d2ff;
+            --accent-purple: #9d00ff;
+            --glass-bg: rgba(15, 15, 20, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 20px;
+        }
+
+        .header button {
+            background: transparent;
+            border: 1px solid #ff3366;
+            color: #ff3366;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .header button:hover {
+            background: rgba(255, 51, 102, 0.1);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px 0 rgba(157, 0, 255, 0.1);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 5px;
+            color: #fff;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+        }
+
+        .list-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item button {
+            background: #ff3366;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .list-item button:hover {
+            background: #ff1a53;
+            transform: scale(1.05);
+        }
+
+        @media(max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1><i class="ph ph-terminal-window"></i> Admin Control Panel</h1>
+        <button id="logout-btn"><i class="ph ph-sign-out"></i> Logout</button>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Profile Edit -->
+        <div class="card">
+            <h2><i class="ph ph-user"></i> Profile Details</h2>
+            <form id="profile-form">
+                <label>Name</label><input type="text" id="p-name">
+                <label>Title</label><input type="text" id="p-title">
+                <label>About</label><textarea id="p-about" rows="3"></textarea>
+                <label>Email</label><input type="text" id="p-email">
+                <label>Phone</label><input type="text" id="p-phone">
+                <label>Location</label><input type="text" id="p-location">
+                <label>GitHub Link</label><input type="text" id="p-github">
+                <label>LinkedIn Link</label><input type="text" id="p-linkedin">
+                <button type="submit" class="btn">Save Profile</button>
+            </form>
+        </div>
+
+        <!-- Contact Messages -->
+        <div class="card">
+            <h2><i class="ph ph-envelope"></i> Messages</h2>
+            <div id="messages-list"></div>
+        </div>
+
+        <!-- Skills Edit -->
+        <div class="card">
+            <h2><i class="ph ph-code"></i> Skills Arsenal</h2>
+            <form id="skills-form" style="margin-bottom: 20px;">
+                <input type="text" id="s-category" placeholder="Category (e.g. Frontend)" required>
+                <input type="text" id="s-name" placeholder="Skill Name (e.g. React.js)" required>
+                <input type="number" id="s-prof" placeholder="Proficiency (0-100)" required>
+                <button type="submit" class="btn">Add Skill</button>
+            </form>
+            <div id="skills-list"></div>
+        </div>
+
+        <!-- Projects Edit -->
+        <div class="card">
+            <h2><i class="ph ph-folder"></i> Projects</h2>
+            <form id="projects-form" style="margin-bottom: 20px;">
+                <input type="text" id="pr-title" placeholder="Project Title" required>
+                <textarea id="pr-desc" placeholder="Description" rows="2" required></textarea>
+                <input type="text" id="pr-tech" placeholder="Tech Stack (comma separated)" required>
+                <input type="text" id="pr-img" placeholder="Image URL / Icon Name" required>
+                <input type="text" id="pr-link" placeholder="Live Link / GitHub Link">
+                <button type="submit" class="btn">Add Project</button>
+            </form>
+            <div id="projects-list"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
